@@ -27,7 +27,7 @@ export function LienBouton({
   return (
     <Link
       href={href}
-      className={`inline-flex min-h-11 items-center justify-center rounded-md px-6 texte-corps-vitrine font-medium transition-colors ${variantes[variante]} ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center rounded-md px-4 text-center sm:px-6 texte-corps-vitrine font-medium transition-colors ${variantes[variante]} ${className}`}
     >
       {children}
     </Link>

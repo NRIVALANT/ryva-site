@@ -3,6 +3,7 @@ export const ancres = {
   chiffres: "chiffres",
   technologies: "technologies",
   etapes: "etapes",
+  travail: "recuperez-en-travaillant",
   benefices: "benefices",
   pourQui: "pour-qui",
   caracteristiques: "caracteristiques",
@@ -20,6 +21,7 @@ export interface TitresSections {
   chiffres: string;
   technologies: string;
   etapes: string;
+  travail: string;
   benefices: string;
   pourQui: string;
   caracteristiques: string;
@@ -34,8 +36,12 @@ export interface SiteContent {
   idContenu: string;
   /** Ancres du header, dans l'ordre d'affichage. En « /#… » pour fonctionner depuis toutes les pages. */
   navigation: LienNavigation[];
-  /** CTA permanent : header, hero, barre mobile. */
-  ctaDemo: LienNavigation;
+  /** Ancres reprises dans le footer. */
+  navigationFooter: LienNavigation[];
+  /** CTA permanent : header, hero, fins de section, barre mobile. */
+  ctaDevis: LienNavigation;
+  /** Lien des cartes « Pour qui », même destination que le CTA. */
+  lienDevis: LienNavigation;
   /** Coordonnées de contact (footer, mentions légales). */
   coordonnees: {
     email: string;
@@ -50,6 +56,7 @@ export const site: SiteContent = {
     chiffres: "Chiffres clés",
     technologies: "Les technologies",
     etapes: "Comment ça fonctionne",
+    travail: "Récupérez en travaillant",
     benefices: "Bénéfices mis en avant",
     pourQui: "Pour qui",
     caracteristiques: "Caractéristiques techniques",
@@ -64,10 +71,17 @@ export const site: SiteContent = {
     { libelle: "Caractéristiques", href: `/#${ancres.caracteristiques}` },
     { libelle: "FAQ", href: `/#${ancres.faq}` },
   ],
-  ctaDemo: { libelle: "Demander une démo", href: `/#${ancres.contact}` },
-  // Contact provisoire (collègue de Nicolas), à remplacer par le contact professionnel.
+  navigationFooter: [
+    { libelle: "Technologies", href: `/#${ancres.technologies}` },
+    { libelle: "Fonctionnement", href: `/#${ancres.etapes}` },
+    { libelle: "Caractéristiques", href: `/#${ancres.caracteristiques}` },
+    { libelle: "FAQ", href: `/#${ancres.faq}` },
+  ],
+  ctaDevis: { libelle: "Demander un devis en 48 heures max", href: "/contact" },
+  lienDevis: { libelle: "Demander un devis", href: "/contact" },
+  // Le téléphone reste provisoire (collègue de Nicolas).
   coordonnees: {
-    email: "lucasloisel44@icloud.com",
+    email: "contact@ryva.fr",
     telephone: "06 84 18 12 91",
   },
 };

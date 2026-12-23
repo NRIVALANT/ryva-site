@@ -13,7 +13,7 @@ export interface Chiffre {
 export const stats: Chiffre[] = [
   {
     valeur: "10 min",
-    libelle: "Durée d'une séance",
+    libelle: "Par tranche, jusqu'à 30 minutes",
     compteur: { nombre: 10, suffixe: " min" },
   },
   {
@@ -21,10 +21,7 @@ export const stats: Chiffre[] = [
     libelle: "Température maximale réglable",
     compteur: { nombre: 60, suffixe: " °C" },
   },
-  { valeur: "108 × 56 × 74 cm", libelle: "Encombrement" },
-  {
-    valeur: "10 A",
-    libelle: "Prise domestique standard",
-    compteur: { nombre: 10, suffixe: " A" },
-  },
+  { valeur: "108 × 56 × 74 cm", libelle: "Encombrement compact" },
+  { valeur: "Prise 10 A", libelle: "Aucune installation électrique à prévoir" },
+  { valeur: "Assis, mains libres", libelle: "Travaillez pendant la séance" },
 ];

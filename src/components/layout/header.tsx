@@ -28,8 +28,8 @@ export function Header() {
           />
         </Link>
 
-        <nav aria-label={ui.header.ariaNavigation} className="hidden lg:block">
-          <ul className="flex items-center gap-6 [scroll-target-group:auto]">
+        <nav aria-label={ui.header.ariaNavigation} className="hidden xl:block">
+          <ul className="flex items-center gap-5 [scroll-target-group:auto]">
             {site.navigation.map((lien) => (
               <li key={lien.href}>
                 <a
@@ -52,7 +52,7 @@ export function Header() {
             ariaNavigation={ui.header.ariaNavigation}
           />
           <div className="hidden md:block">
-            <LienBouton href={site.ctaDemo.href}>{site.ctaDemo.libelle}</LienBouton>
+            <LienBouton href={site.ctaDevis.href}>{site.ctaDevis.libelle}</LienBouton>
           </div>
         </div>
       </div>

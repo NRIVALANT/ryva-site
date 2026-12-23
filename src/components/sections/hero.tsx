@@ -6,7 +6,6 @@ import { LienBouton } from "@/components/ui/lien-bouton";
 /**
  * Hero (CADRAGE §4.1) : texte et photo en deux colonnes sur grand écran, photo en premier sur mobile.
  * `mix-blend-lighten` fond le noir du studio dans le fond du site. Seule image préchargée du site.
- * Sur mobile, le CTA principal est déjà dans la barre fixe du bas : on ne le répète pas ici.
  */
 export function Hero() {
   const photo = visuels.cabine;
@@ -29,13 +28,14 @@ export function Hero() {
           </h1>
           <p className="mt-6 max-w-2xl texte-sous-titre text-texte">{hero.sousTitre}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <LienBouton href={hero.ctaPrincipal.href} className="max-md:hidden">
+            <LienBouton href={hero.ctaPrincipal.href}>
               {hero.ctaPrincipal.libelle}
             </LienBouton>
             <LienBouton href={hero.ctaSecondaire.href} variante="secondaire">
               {hero.ctaSecondaire.libelle}
             </LienBouton>
           </div>
+          <p className="mt-4 texte-corps text-texte-secondaire">{hero.reassurance}</p>
         </div>
       </div>
     </section>

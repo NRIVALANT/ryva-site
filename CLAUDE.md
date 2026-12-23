@@ -144,7 +144,7 @@ Server Action + validation Zod (schéma partagé avec le formulaire client) + Re
 
 ## Avancement
 
-Sessions 0 à 6 terminées (la 6 est la dernière). Détail dans `docs/AVANCEMENT.md`, à tenir à jour en fin de session ; ne garder ici que les décisions en vigueur.
+Sessions 0 à 7 terminées. Détail dans `docs/AVANCEMENT.md`, à tenir à jour en fin de session ; ne garder ici que les décisions en vigueur.
 
 - **`main` est la production Vercel** : le garde-fou y est bloquant. Ne pas modifier `check-content.mjs` pour passer.
 - Mentions légales et politique de confidentialité **incomplètes** : lignes sans réponse retirées le 27 novembre 2026 à la demande de Nicolas. À réintégrer, jamais à inventer.
@@ -157,4 +157,5 @@ Sessions 0 à 6 terminées (la 6 est la dernière). Détail dans `docs/AVANCEMEN
 - Direction visuelle **B (futuriste sombre)**. §4.8 (photobiomodulation) et `/cgu` abandonnés.
 - Photos : originaux dans `photos-source/` (ignoré par git, marque tierce visible) ; seuls les recadrages de `public/images/` sont publiés. Ne pas publier le panneau de commande (il porte la marque).
 - Contre-indications non publiées (décision de Nicolas) : avertissement non bloquant dans `check-content.mjs`. Ne jamais les rédiger.
+- Textes de la version finale fournis par Nicolas (document du 14 décembre 2026) : bénéfices **non attribués** à la marque, exception voulue à la règle 4. CTA unique « Demander un devis en 48 heures max ». `/cgv` et identité de la SAS en attente.
 - Textes validés par Nicolas le 27 novembre 2026, non relus par un juriste. « brevetée » validé par Nicolas. Distributeur sous marque propre, prix sur devis, pas de relecture juridique prévue.

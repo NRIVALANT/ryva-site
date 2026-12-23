@@ -110,3 +110,12 @@ La consigne de validation autonome des plans ne valait que pour les sessions 4 e
 - Garde-fou renforcé : les contre-indications sont exigées en production. `check:prod` : de 51 à 14 points.
 - Clôture (27 novembre 2026) : contact provisoire, adresse retirée, FAQ prix et livraison, « brevetée » rétabli, contre-indications en simple avertissement, périmètre coché avec la mention de ce qui est reporté.
 - Après clôture (27 novembre 2026) : les 7 rubriques légales sans réponse sont retirées à la demande de Nicolas, pour débloquer la production.
+
+### Session 7 — Modifications de la version finale (23 décembre 2026)
+Source : document « captures annotées et textes exacts à changer » du 14 décembre 2026, fourni par Nicolas. Détail coché dans `docs/PERIMETRE.md`, section 8.
+- **Écart avec la règle 4 de `CLAUDE.md`** : à la demande de Nicolas, les bénéfices ne sont plus attribués à la marque (« favorise la détente et la qualité du sommeil »). Textes non relus par un juriste.
+- La garantie commerciale est désormais annoncée comme « RYVA », et non plus « du fabricant ».
+- Vibrations citées avant la chaleur partout : étape 03 renommée, lignes du tableau réordonnées.
+- Type de structure et établissement ne sont demandés qu'aux professionnels ; les trois nouveaux champs sont obligatoires. Politique de confidentialité mise à jour en conséquence.
+- Menu d'ancres complet à partir de 1280 px (et non 1024) : le nouveau libellé du CTA est plus long.
+- Non fait, faute de données : identité de la SAS RYVA, page `/cgv`. Téléphone toujours provisoire.

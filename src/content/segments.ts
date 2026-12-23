@@ -3,22 +3,26 @@ export interface Segment {
   angle: string;
 }
 
-/** Cadrage §4.9 : quatre cartes, chacune avec son angle. */
+/** Cinq cartes, de la cible prioritaire à la moins prioritaire (document du 14 décembre 2026). */
 export const segments: Segment[] = [
   {
-    titre: "Cliniques et cabinets",
-    angle: "Rotation courte, encombrement maîtrisé, hygiène",
+    titre: "Sportifs de haut niveau",
+    angle: "Récupération après l'effort, à domicile ou au centre d'entraînement, par tranches de 10 minutes.",
+  },
+  {
+    titre: "Clubs sportifs",
+    angle: "Un équipement de récupération dédié à vos joueurs, compact et simple à installer.",
   },
   {
     titre: "Salles de sport",
-    angle: "Service différenciant, séance de 10 min entre deux créneaux",
+    angle: "Un service différenciant pour vos adhérents, sans travaux ni installation électrique.",
   },
   {
-    titre: "Sportifs",
-    angle: "Récupération après l'effort, usage régulier",
+    titre: "Domicile et entrepreneurs",
+    angle: "Récupérez en travaillant, chez vous ou au bureau, sur une simple prise domestique.",
   },
   {
-    titre: "Domicile",
-    angle: "Usage quotidien selon les recommandations du fabricant",
+    titre: "Cabinets et espaces bien-être",
+    angle: "Rotation courte, encombrement maîtrisé, séances de 10 minutes.",
   },
 ];

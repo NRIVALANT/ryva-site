@@ -4,13 +4,13 @@ import { benefits } from "@/content/benefits";
 import { ancres, site } from "@/content/site";
 
 /**
- * Cadrage §4.6, section à risque juridique : allégations attribuées à la marque,
+ * Cadrage §4.6, section à risque juridique :
  * mention de réserve obligatoire et lisible en pied de section (jamais en petit gris).
  */
 export function Benefices() {
   return (
-    <Section id={ancres.benefices} titre={site.titres.benefices} fond="surface">
-      <ul className="grid gap-6 md:grid-cols-3">
+    <Section id={ancres.benefices} titre={site.titres.benefices}>
+      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {benefits.liste.map((benefice) => (
           <li key={benefice.titre} className="revele">
             <Carte className="h-full">
