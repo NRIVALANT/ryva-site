@@ -7,7 +7,7 @@ import { stats } from "@/content/stats";
 export function ChiffresCles() {
   return (
     <Section id={ancres.chiffres} titre={site.titres.chiffres} fond="surface" titreMasque>
-      <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.6fr_1fr]">
+      <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
         {stats.map((chiffre) => (
           <li key={chiffre.libelle} className="revele flex flex-col gap-3">
             <span className="sr-only">{chiffre.valeur}</span>

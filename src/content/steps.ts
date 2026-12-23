@@ -10,7 +10,7 @@ export const steps: Etape[] = [
     numero: "01",
     titre: "Installez-vous",
     texte:
-      "Entrez dans la cabine et prenez place. Son format demi-corps laisse la tête à l'extérieur de la zone chauffée.",
+      "Entrez dans la cabine et prenez place. Son format demi-corps laisse la tête à l'extérieur de la zone chauffée. Vous restez assis, la tête à l'extérieur de la zone chauffée et les mains libres : ordinateur, téléphone, lecture, tout reste possible pendant la séance.",
   },
   {
     numero: "02",
@@ -20,7 +20,7 @@ export const steps: Etape[] = [
   },
   {
     numero: "03",
-    titre: "La chaleur et les vibrations",
+    titre: "Les vibrations et la chaleur",
     texte:
       "Les vibrations soniques sont conçues pour stimuler les muscles à différentes fréquences tandis que les éléments chauffants au graphène, à la céramique et aux infrarouges produisent une chaleur profonde.",
   },
@@ -28,6 +28,6 @@ export const steps: Etape[] = [
     numero: "04",
     titre: "La séance",
     texte:
-      "Une séance classique dure environ 10 minutes. Le fabricant recommande une utilisation régulière, notamment pour les sportifs, les personnes souhaitant préserver leur mobilité et le bien-être général.",
+      "Une séance se fait par tranches de 10 minutes, jusqu'à 30 minutes maximum. Une utilisation régulière est recommandée, notamment pour les sportifs et pour le bien-être général.",
   },
 ];

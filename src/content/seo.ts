@@ -9,13 +9,13 @@ export const pages = {
   accueil: {
     chemin: "/",
     titre: "Cabine RYVA | Vibrations soniques et chaleur infrarouge",
-    // Composée à partir des seuls textes du cadrage §4.1 : validée par Nicolas.
-    description: "Des séances de 10 minutes combinant vibrations soniques et chaleur infrarouge réglable jusqu'à 60 °C. Pour les cliniques et les salles de sport.",
+    // Composée à partir du sous-titre du hero (document du 14 décembre 2026).
+    description: "Vibrations soniques et chaleur infrarouge jusqu'à 60 °C, par tranches de 10 minutes. Pour les sportifs de haut niveau, les clubs, les salles de sport et le domicile.",
   },
   contact: {
     chemin: "/contact",
-    titre: "Demander une démo | RYVA",
-    description: "Formulaire de demande de démonstration de la cabine RYVA.",
+    titre: "Demander un devis | RYVA",
+    description: "Demandez un devis pour la cabine RYVA : réponse sous 48 heures maximum.",
   },
   mentionsLegales: {
     chemin: "/mentions-legales",

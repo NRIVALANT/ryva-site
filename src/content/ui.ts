@@ -17,6 +17,7 @@ export interface UiContent {
     ariaCta: string;
   };
   footer: {
+    ariaNavigation: string;
     ariaLiensLegaux: string;
     titreRappels: string;
   };
@@ -46,9 +47,10 @@ export const ui: UiContent = {
     },
   },
   mobile: {
-    ariaCta: "Demande de démonstration",
+    ariaCta: "Demande de devis",
   },
   footer: {
+    ariaNavigation: "Navigation de pied de page",
     ariaLiensLegaux: "Informations légales",
     titreRappels: "À savoir",
   },

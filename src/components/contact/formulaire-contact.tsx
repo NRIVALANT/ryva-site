@@ -8,15 +8,20 @@ import {
   type FormEvent,
   type ReactNode,
 } from "react";
-import { useForm, type Resolver } from "react-hook-form";
-import type { ContenuContact, NomChamp } from "@/content/contact";
+import { useForm, useWatch, type Resolver } from "react-hook-form";
+import {
+  nombresCabines,
+  profils,
+  typesStructure,
+  type ContenuContact,
+  type NomChamp,
+} from "@/content/contact";
 import { envoyerDemande } from "@/lib/contact/action";
 import { CHAMP_PIEGE, valeursInitiales } from "@/lib/contact/champs";
 import type { DonneesContact } from "@/lib/contact/schema";
 
 interface FormulaireContactProps {
   textes: ContenuContact;
-  structures: readonly { valeur: string; libelle: string }[];
 }
 
 type Etat = { statut: "saisie" } | { statut: "succes" } | { statut: "erreur"; message: string };
@@ -39,10 +44,10 @@ const validerAvecSchema: Resolver<DonneesContact> = async (valeurs, contexte, op
 };
 
 /**
- * Formulaire de demande de démo (CADRAGE §4.12), utilisé en bas de la landing et sur /contact.
+ * Formulaire de demande de devis (CADRAGE §4.12), utilisé en bas de la landing et sur /contact.
  * Validation dans le navigateur et sur le serveur avec le même schéma.
  */
-export function FormulaireContact({ textes, structures }: FormulaireContactProps) {
+export function FormulaireContact({ textes }: FormulaireContactProps) {
   const [etat, setEtat] = useState<Etat>({ statut: "saisie" });
   const annonce = useRef<HTMLDivElement>(null);
   // Faux au rendu serveur, vrai une fois le JavaScript actif : le bouton reste inactif jusque-là.
@@ -50,6 +55,7 @@ export function FormulaireContact({ textes, structures }: FormulaireContactProps
 
   const {
     register,
+    control,
     handleSubmit,
     setError,
     formState: { errors, isSubmitting, submitCount },
@@ -57,6 +63,9 @@ export function FormulaireContact({ textes, structures }: FormulaireContactProps
     resolver: validerAvecSchema,
     defaultValues: valeursInitiales,
   });
+
+  // Un particulier n'a ni type de structure ni établissement à indiquer.
+  const estParticulier = useWatch({ control, name: "profil" }) === "particulier";
 
   useEffect(() => {
     if (etat.statut !== "saisie") annonce.current?.focus();
@@ -91,9 +100,10 @@ export function FormulaireContact({ textes, structures }: FormulaireContactProps
         ref={annonce}
         role="status"
         tabIndex={-1}
-        className="rounded-lg border border-cedre-texte p-6 texte-sous-titre text-texte"
+        className="rounded-lg border border-cedre-texte p-6 text-texte"
       >
-        {textes.succes}
+        <p className="texte-sous-titre font-semibold">{textes.succes.titre}</p>
+        <p className="mt-3 texte-corps-vitrine">{textes.succes.suite}</p>
       </div>
     );
   }
@@ -124,6 +134,17 @@ export function FormulaireContact({ textes, structures }: FormulaireContactProps
     </div>
   );
 
+  const liste = (nom: NomChamp, options: readonly { valeur: string; libelle: string }[]) => (
+    <select {...register(nom)} {...attributs(nom)} required className={classeControle}>
+      <option value="">{textes.choisir}</option>
+      {options.map((o) => (
+        <option key={o.valeur} value={o.valeur}>
+          {o.libelle}
+        </option>
+      ))}
+    </select>
+  );
+
   return (
     // method="post" : sans JavaScript, aucune donnée personnelle ne doit finir dans l'URL.
     <form
@@ -138,23 +159,19 @@ export function FormulaireContact({ textes, structures }: FormulaireContactProps
         <input {...register("telephone")} {...attributs("telephone")} type="tel" autoComplete="tel" className={classeControle} />,
         true,
       )}
-      {champ(
-        "typeStructure",
-        <select {...register("typeStructure")} {...attributs("typeStructure")} required className={classeControle}>
-          <option value="">{textes.choisirStructure}</option>
-          {structures.map((s) => (
-            <option key={s.valeur} value={s.valeur}>
-              {s.libelle}
-            </option>
-          ))}
-        </select>,
+      {champ("profil", liste("profil", profils))}
+      {!estParticulier && (
+        <>
+          {champ("typeStructure", liste("typeStructure", typesStructure))}
+          {champ(
+            "etablissement",
+            <input {...register("etablissement")} {...attributs("etablissement")} autoComplete="organization" className={classeControle} />,
+            true,
+          )}
+        </>
       )}
-      {champ(
-        "etablissement",
-        <input {...register("etablissement")} {...attributs("etablissement")} autoComplete="organization" className={classeControle} />,
-        true,
-        true,
-      )}
+      {champ("ville", <input {...register("ville")} {...attributs("ville")} autoComplete="address-level2" required className={classeControle} />)}
+      {champ("nombreCabines", liste("nombreCabines", nombresCabines))}
       {champ(
         "message",
         <textarea {...register("message")} {...attributs("message")} rows={5} className={classeControle} />,

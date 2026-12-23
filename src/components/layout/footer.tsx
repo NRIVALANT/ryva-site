@@ -2,11 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { benefits } from "@/content/benefits";
 import { legal } from "@/content/legal";
-import { site } from "@/content/site";
+import { site, type LienNavigation } from "@/content/site";
 import { ui } from "@/content/ui";
 import { logos } from "@/lib/marque";
 
-/** Footer minimal : logotype, coordonnées, liens légaux et rappels (CADRAGE §4.13). */
+/** Footer minimal : logotype, coordonnées, navigation, liens légaux et rappels (CADRAGE §4.13). */
 export function Footer() {
   const logo = logos.logotypeBlanc;
   return (
@@ -36,24 +36,30 @@ export function Footer() {
           </ul>
         </div>
 
-        <nav
-          aria-label={ui.footer.ariaLiensLegaux}
-          className="border-t border-bordure pt-6 md:col-span-2"
-        >
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {legal.liens.map((lien) => (
-              <li key={lien.href}>
-                <Link
-                  href={lien.href}
-                  className="inline-flex min-h-11 items-center texte-corps text-texte underline underline-offset-4 hover:text-action"
-                >
-                  {lien.libelle}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="flex flex-wrap gap-x-10 gap-y-2 border-t border-bordure pt-6 md:col-span-2">
+          <LiensFooter aria={ui.footer.ariaNavigation} liens={site.navigationFooter} />
+          <LiensFooter aria={ui.footer.ariaLiensLegaux} liens={legal.liens} />
+        </div>
       </div>
     </footer>
+  );
+}
+
+function LiensFooter({ aria, liens }: { aria: string; liens: LienNavigation[] }) {
+  return (
+    <nav aria-label={aria}>
+      <ul className="flex flex-wrap gap-x-6 gap-y-2">
+        {liens.map((lien) => (
+          <li key={lien.href}>
+            <Link
+              href={lien.href}
+              className="inline-flex min-h-11 items-center texte-corps text-texte underline underline-offset-4 hover:text-action"
+            >
+              {lien.libelle}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

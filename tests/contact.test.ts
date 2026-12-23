@@ -12,8 +12,11 @@ const valide: DonneesContact = {
   nom: "Camille Test",
   email: "camille@example.com",
   telephone: "",
+  profil: "professionnel",
   typeStructure: "cabinet",
   etablissement: "",
+  ville: "Nantes",
+  nombreCabines: "1",
   message: "Bonjour",
   consentement: true,
 };
@@ -30,8 +33,11 @@ function formulaire(surcharges: Record<string, string> = {}): FormData {
     nom: valide.nom,
     email: valide.email,
     telephone: "",
+    profil: valide.profil,
     typeStructure: "cabinet",
     etablissement: "",
+    ville: valide.ville,
+    nombreCabines: valide.nombreCabines,
     message: "Bonjour",
     consentement: "on",
     [CHAMP_PIEGE]: "",
@@ -69,15 +75,47 @@ test("une demande valide est envoyée, avec le visiteur en reply-to", async () =
 test("le serveur refuse une demande invalide même si le navigateur est contourné", async () => {
   const { appels, envoyer } = espion();
   const r = await traiterDemande(
-    formulaire({ nom: "  ", email: "pas-un-email", typeStructure: "pirate", consentement: "" }),
+    formulaire({ nom: "  ", email: "pas-un-email", profil: "", ville: " ", nombreCabines: "12", typeStructure: "pirate", consentement: "" }),
     config,
     envoyer,
     muet,
   );
   assert.equal(r.statut, "erreur-validation");
   if (r.statut === "erreur-validation") {
-    assert.deepEqual(Object.keys(r.erreurs).sort(), ["consentement", "email", "nom", "typeStructure"]);
+    assert.deepEqual(Object.keys(r.erreurs).sort(), [
+      "consentement",
+      "email",
+      "nom",
+      "nombreCabines",
+      "profil",
+      "typeStructure",
+      "ville",
+    ]);
   }
+  assert.equal(appels.length, 0);
+});
+
+test("un particulier n'a pas de structure à indiquer, et l'email reprend les nouveaux champs", async () => {
+  const { appels, envoyer } = espion();
+  const r = await traiterDemande(
+    formulaire({ profil: "particulier", typeStructure: "", nombreCabines: "2-a-5" }),
+    config,
+    envoyer,
+    muet,
+  );
+  assert.equal(r.statut, "succes");
+  const [message] = appels[0];
+  assert.ok(message.subject.includes("(Particulier)"));
+  assert.ok(message.text.includes("Ville d'installation : Nantes"));
+  assert.ok(message.text.includes("Nombre de cabines envisagé : 2 à 5"));
+  assert.ok(!message.text.includes("Type de structure"));
+});
+
+test("un professionnel doit indiquer son type de structure", async () => {
+  const { appels, envoyer } = espion();
+  const r = await traiterDemande(formulaire({ typeStructure: "" }), config, envoyer, muet);
+  assert.equal(r.statut, "erreur-validation");
+  if (r.statut === "erreur-validation") assert.deepEqual(Object.keys(r.erreurs), ["typeStructure"]);
   assert.equal(appels.length, 0);
 });
 

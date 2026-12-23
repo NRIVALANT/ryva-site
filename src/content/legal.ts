@@ -57,7 +57,7 @@ export const pagesLegales: Record<"mentionsLegales" | "confidentialite", PageLeg
       {
         titre: "Garanties",
         paragraphes: [
-          "La garantie commerciale du fabricant est de 1 an. Elle s'ajoute, sans la remplacer ni la réduire, à la garantie légale de conformité, de 2 ans pour un consommateur.",
+          "La garantie commerciale RYVA est de 1 an. Elle s'ajoute, sans la remplacer ni la réduire, à la garantie légale de conformité, de 2 ans pour un consommateur.",
         ],
       },
       {
@@ -83,7 +83,7 @@ export const pagesLegales: Record<"mentionsLegales" | "confidentialite", PageLeg
       {
         titre: "Données collectées",
         paragraphes: [
-          "Le formulaire de contact recueille votre nom, votre adresse email et votre type de structure, ainsi que, si vous les indiquez, votre téléphone, le nom de votre établissement et votre message. Le site ne les enregistre pas : elles sont transmises par email à l'éditeur.",
+          "Le formulaire de contact recueille votre nom, votre adresse email, votre qualité de professionnel ou de particulier, la ville d'installation et le nombre de cabines envisagé, votre type de structure si vous êtes professionnel, ainsi que, si vous les indiquez, votre téléphone, le nom de votre établissement et votre message. Le site ne les enregistre pas : elles sont transmises par email à l'éditeur.",
           "L'hébergeur traite par ailleurs des données techniques de connexion, dont l'adresse IP, pour afficher et protéger le site.",
         ],
       },

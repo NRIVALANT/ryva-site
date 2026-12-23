@@ -7,8 +7,11 @@ export const valeursInitiales = {
   nom: "",
   email: "",
   telephone: "",
+  profil: "",
   typeStructure: "",
   etablissement: "",
+  ville: "",
+  nombreCabines: "",
   message: "",
   consentement: false,
 };

@@ -11,8 +11,8 @@ export function CtaMobile() {
       aria-label={ui.mobile.ariaCta}
       className="fixed inset-x-0 bottom-0 z-40 border-t border-bordure bg-fond p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden"
     >
-      <LienBouton href={site.ctaDemo.href} className="w-full">
-        {site.ctaDemo.libelle}
+      <LienBouton href={site.ctaDevis.href} className="w-full">
+        {site.ctaDevis.libelle}
       </LienBouton>
     </div>
   );

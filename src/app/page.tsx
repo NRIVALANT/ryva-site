@@ -8,6 +8,7 @@ import { Faq } from "@/components/sections/faq";
 import { Hero } from "@/components/sections/hero";
 import { PourQui } from "@/components/sections/pour-qui";
 import { Technologies } from "@/components/sections/technologies";
+import { Travail } from "@/components/sections/travail";
 import { DonneesStructurees } from "@/components/seo/donnees-structurees";
 import { pages } from "@/content/seo";
 import { metadonnees } from "@/lib/metadonnees";
@@ -23,6 +24,7 @@ export default function Home() {
       <ChiffresCles />
       <Technologies />
       <Etapes />
+      <Travail />
       <Benefices />
       <PourQui />
       <Caracteristiques />

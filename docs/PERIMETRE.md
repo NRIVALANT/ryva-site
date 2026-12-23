@@ -96,6 +96,18 @@ Une case = une chose vérifiable. On ne coche que ce qui est réellement livré 
 - [x] Contre-indications — **non publiées** (décision de Nicolas) : rappel non bloquant à chaque build
 - [x] Coordonnées provisoires renseignées — identité légale **non publiée** (décision de Nicolas)
 
+## 8. Modifications de la version finale (document du 14 décembre 2026)
+
+- [x] Appel à l'action unique « Demander un devis en 48 heures max » vers `/contact`, plus aucun « démo »
+- [x] Hero : nouveau paragraphe, deux boutons, ligne de réassurance
+- [x] Chiffres clés (5), technologies, étapes, caractéristiques et FAQ corrigés, 2 questions ajoutées
+- [x] Section « Récupérez en travaillant »
+- [x] Bénéfices en 4 cartes, réserve remplacée ; « Pour qui » en 5 cartes avec lien vers `/contact`
+- [x] Formulaire : « Vous êtes », « Ville d'installation », « Nombre de cabines envisagé », écran de confirmation
+- [x] Adresse `contact@ryva.fr` partout ; liens de navigation dans le footer
+- [ ] Mentions légales de la SAS RYVA — après immatriculation
+- [ ] Page `/cgv` et son lien dans le footer — texte à fournir et à faire valider juridiquement
+
 ---
 
 ## Assets et contenu — hors code

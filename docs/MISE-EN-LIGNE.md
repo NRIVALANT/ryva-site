@@ -21,7 +21,7 @@
 
 - Contre-indications non publiées pour le moment : rappel non bloquant au build.
 - Limitation de débit et avis clients : plus tard. Relecture juridique : pas prévue.
-- Contact provisoire (collègue), aucune adresse postale.
+- Contact : `contact@ryva.fr`, téléphone provisoire (collègue), aucune adresse postale.
 - Poids, puissance, niveau sonore, fréquences, entretien : non affichés.
 
 ## Étapes de mise en production, dans l'ordre

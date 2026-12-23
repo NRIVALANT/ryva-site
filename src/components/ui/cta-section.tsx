@@ -5,7 +5,7 @@ import { LienBouton } from "./lien-bouton";
 export function CtaSection() {
   return (
     <div className="mt-12 flex justify-center md:mt-16">
-      <LienBouton href={site.ctaDemo.href}>{site.ctaDemo.libelle}</LienBouton>
+      <LienBouton href={site.ctaDevis.href}>{site.ctaDevis.libelle}</LienBouton>
     </div>
   );
 }

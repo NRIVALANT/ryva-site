@@ -12,7 +12,7 @@ interface MenuMobileProps {
   ariaNavigation: string;
 }
 
-/** Menu des ancres sous 1024 px. Seul morceau de JavaScript client du header. */
+/** Menu des ancres sous 1280 px. Seul morceau de JavaScript client du header. */
 export function MenuMobile({
   liens,
   libelle,
@@ -37,7 +37,7 @@ export function MenuMobile({
   }, [ouvert]);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         ref={bouton}
         type="button"
